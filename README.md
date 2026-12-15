@@ -15,7 +15,12 @@ Data and archived runs for the [fault-converter experiment code](https://github.
 
 There are 161 single-component and 139 compound faults in the full dataset. The healthy-only validation subset consists of the 100 healthy fit-validation rows. In the test partition, 113 faulty sweeps have one degraded component and 97 have multiple degraded components. The split indices refer to the loader's sorted sweep order. Use the accompanying manifest and pinned loader when joining them to file identities. The Dataset 02 copy in the audited code snapshot matches these files after normalizing line endings.
 
-The [variable-load experiment archive](experiments/dataset_02_mlwa_study) contains the saved split, preprocessing state, checkpoints and intermediate evaluation artifacts. The paper's final ten-seed results are in the [code repository's publication records](https://github.com/igmsalinas/fault-converters-code/tree/9e13ccdd263346e2eadd15102fe096393a64d38a/papers/results/mlwa_study_dataset02).
+The [variable-load experiment archive](experiments/dataset_02_mlwa_study) contains the saved split, preprocessing state, checkpoints, and intermediate evaluation artifacts. The unseen-load holdout checkpoints (`load_holdout/`, `best` and `final` weights across extrapolation and interpolation scenarios) are distributed as a compressed archive (`load_holdout_checkpoints.tar.gz`) attached to the [`mlwa-v1.0` GitHub Release](https://github.com/igmsalinas/fault-converters-data/releases/tag/mlwa-v1.0) so they can be downloaded directly without consuming Git LFS quota (extract into `experiments/dataset_02_mlwa_study/`). The paper's derived numerical records are in the [code repository's publication records](https://github.com/igmsalinas/fault-converters-code/tree/mlwa-v1.0/papers/results/mlwa_study_dataset02).
+
+## Additional MLWA PSIM 2026 validation cohorts
+
+- [data/buck/buck_data_v2/dataset_03_paired_ratio_audit](data/buck/buck_data_v2/dataset_03_paired_ratio_audit): 147 switched Altair PSIM 2026 sweeps (9 healthy anchors across $2, 4, 8\,\Omega$, 135 three-tier single-component matched healthy--fault pairs, and 3 nominal $C_{\mathrm{out}}=0.70$ boundary points) auditing the nominal-load SSA transfer-ratio discrepancy directly.
+- [data/buck/buck_data_v2/dataset_03_independent](data/buck/buck_data_v2/dataset_03_independent): 280 fresh LHS switched PSIM sweeps (100 healthy in $2\text{--}8\,\Omega$, 75 unseen near-tolerance guard-band single faults, 75 fresh isolated in-band single faults, and 30 extended light-load CCM sweeps in $8\text{--}10\,\Omega$).
 
 ## Fixed-load comparison in the manuscript
 
